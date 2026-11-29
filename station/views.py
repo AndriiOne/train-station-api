@@ -197,6 +197,7 @@ class JourneyViewSet(viewsets.ModelViewSet):
                 - Count("tickets")
             )
         )
+        .order_by("departure_time")
     )
     serializer_class = JourneySerializer
     permission_classes = (IsAdminOrIfAuthenticatedReadOnly,)
