@@ -31,7 +31,7 @@ Built with Django REST Framework, JWT authentication, PostgreSQL and Docker.
   - station names are matched partially and case-insensitively
     (`?source=kyiv` finds `Kyiv-Pasazhyrskyi`)
 - **Image upload** for stations and trains (admin only)
-- **Pagination** for orders
+- **Pagination** for all lists (10 items per page; orders: 5 per page)
 - **Throttling**: 100 requests/day for anonymous users,
   1000 requests/day for authenticated users
 - **API documentation** with Swagger (drf-spectacular), including filter
@@ -120,6 +120,17 @@ for the user created with `createsuperuser`.
 **In the Browsable API**: the API uses only JWT, so add the
 `Authorization: Bearer <access token>` header with a browser extension such
 as [ModHeader](https://modheader.com/).
+
+## Running tests
+
+The project has 41 tests: model validation and API tests for permissions,
+JWT authentication, filtering, orders, image upload and throttling.
+
+With the containers running:
+
+```bash
+docker-compose exec app python manage.py test
+```
 
 ## API endpoints
 
