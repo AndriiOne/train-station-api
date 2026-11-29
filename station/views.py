@@ -5,6 +5,7 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema, OpenApiParameter
 from rest_framework import viewsets, mixins, pagination, status
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
@@ -207,8 +208,13 @@ class JourneyViewSet(viewsets.ModelViewSet):
         destination = self.request.query_params.get("destination")
 
         if date:
-            date = datetime.strptime(date, "%Y-%m-%d").date()
-            queryset = queryset.filter(departure_time__date=date)
+            try:
+                date = datetime.strptime(date, "%Y-%m-%d").date()
+                queryset = queryset.filter(departure_time__date=date)
+            except ValueError:
+                raise ValidationError(
+                    "Invalid date format. Expected YYYY-MM-DD."
+                )
 
         if source:
             queryset = queryset.filter(route__source__name__icontains=source)
