@@ -213,6 +213,24 @@ class OrderSerializer(serializers.ModelSerializer):
             "created_at",
         )
 
+    def validate(self, attrs):
+        tickets = attrs["tickets"]
+        ticket_keys = set()
+        for ticket in tickets:
+            ticket_key = (
+                ticket["journey"].id,
+                ticket["cargo"],
+                ticket["seat"],
+            )
+            if ticket_key in ticket_keys:
+                raise ValidationError(
+                    f"Cargo: {ticket['cargo']} and seat:"
+                    f" {ticket['seat']} "
+                    f"are duplicated in this order"
+                )
+            ticket_keys.add(ticket_key)
+        return attrs
+
     def create(self, validated_data):
         with transaction.atomic():
             tickets = validated_data.pop("tickets")
