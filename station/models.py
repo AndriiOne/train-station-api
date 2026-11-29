@@ -23,6 +23,9 @@ class Station(models.Model):
     def __str__(self):
         return self.name
 
+    class Meta:
+        ordering = ["name"]
+
 
 class Route(models.Model):
     source = models.ForeignKey(
@@ -54,12 +57,18 @@ class Route(models.Model):
     def __str__(self):
         return f"{self.source.name} → {self.destination.name}"
 
+    class Meta:
+        ordering = ["source__name", "destination__name"]
+
 
 class TrainType(models.Model):
     name = models.CharField(max_length=100)
 
     def __str__(self):
         return self.name
+
+    class Meta:
+        ordering = ["name"]
 
 
 def train_image_file_path(instance, filename):
@@ -85,6 +94,9 @@ class Train(models.Model):
     def __str__(self):
         return self.name
 
+    class Meta:
+        ordering = ["name"]
+
 
 class Crew(models.Model):
     first_name = models.CharField(max_length=100)
@@ -96,6 +108,9 @@ class Crew(models.Model):
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
+
+    class Meta:
+        ordering = ["last_name", "first_name"]
 
 
 class Journey(models.Model):
@@ -133,6 +148,9 @@ class Journey(models.Model):
 
     def __str__(self):
         return f"{self.route} ({self.departure_time})"
+
+    class Meta:
+        ordering = ["departure_time"]
 
 
 class Order(models.Model):
